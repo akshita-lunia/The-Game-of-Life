@@ -1,3 +1,25 @@
-[gd_scene format=3 uid="uid://cymfjqaijdjjb"]
+[gd_scene load_steps=4 format=3 uid="uid://cymfjqaijdjjb"]
+
+[ext_resource type="Texture2D" uid="uid://bksokrovqo3kf" path="res://icon.svg" id="1_ig7tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
+size = Vector2(10497, 10762)
+
+[sub_resource type="TileSet" id="TileSet_0xm2m"]
 
 [node name="Node" type="Node"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+position = Vector2(11613.25, -4605.125)
+scale = Vector2(75.99609, 75.51758)
+texture = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(11882.5, -4299)
+shape = SubResource("RectangleShape2D_ig7tw")
+debug_color = Color(3.272891e-06, 0.58969986, 0.7575126, 0.41960785)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Player"]
+tile_set = SubResource("TileSet_0xm2m")
